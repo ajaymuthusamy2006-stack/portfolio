@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW All Modals — Canva UI Concept | Ajay Muthusamy</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-blob b1"></div>
+  <div class="bg-blob b2"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">AJ<span>.</span></a>
+      <button class="nav-toggle" id="navToggle">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="figma-campa.html">Figma × CAMPA</a>
+        <a href="canva-bmw.html" class="active">Canva × BMW</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container">
+      <p class="eyebrow blue">Canva Case Study • UI/UX Concept</p>
+      <h2>BMW — All Modals / All Models</h2>
+      <p class="tagline">
+        Interactive automotive UI concept designed in Canva. Includes Home Brand Modal,
+        7 Series reveal, 2026 BMW X1 LWB launch (₹49.90 Lakh) and M2 / M-Series lineup.
+      </p>
+      <div class="tag-row" style="margin-bottom:1.6rem;">
+        <span class="pill">Canva</span>
+        <span class="pill">BMW UI Concept</span>
+        <span class="pill">4 Screens</span>
+        <span class="pill">Dark Automotive Theme</span>
+      </div>
+
+      <!-- Interactive recreation of All Modals.pdf -->
+      <div class="bmw-sim reveal">
+        <div class="bmw-topbar">
+          <div class="bmw-nav-pills">
+            <button data-bmw-tab="home" class="active">All Models</button>
+            <button data-bmw-tab="series7">New Features</button>
+            <button data-bmw-tab="x1">M2 Series</button>
+            <button data-bmw-tab="m2">M - Series</button>
+          </div>
+          <span style="font-size:0.78rem; color:#9aa4b2;">Canva UI Concept</span>
+        </div>
+
+        <!-- Screen 1: Home / Ultimate Driving Machine -->
+        <div class="bmw-stage" id="bmw-home" style="background:radial-gradient(circle at 50% 35%, #162338, #030305 70%);">
+          <div class="bmw-screen active">
+            <div class="bmw-emblem"></div>
+            <p style="color:#9fb3c8; font-size:0.85rem; margin:0 0 0.3rem;">Bayerische Motoren Werke AG</p>
+            <h3 style="color:#fff; font-size:clamp(1.6rem,4vw,2.4rem);">The Ultimate<br>Driving Machine</h3>
+            <div class="bmw-line"></div>
+            <button class="btn bmw small" data-bmw-tab="series7" onclick="document.querySelector('[data-bmw-tab=series7]').click()">Know More</button>
+          </div>
+        </div>
+
+        <!-- Screen 2: The All New 7 Series -->
+        <div class="bmw-stage" id="bmw-series7" style="display:none; background:linear-gradient(135deg,#0c1320,#1b3558,#05070c);">
+          <div class="bmw-screen">
+            <p class="eyebrow blue">Know More About</p>
+            <h3 style="color:#fff; font-size:clamp(1.6rem,4vw,2.4rem);">The All New 7 Series</h3>
+            <div class="bmw-split">
+              <div class="bmw-car-panel" style="background:linear-gradient(135deg,#2a3140,#0b0f17);">
+                <h4 style="color:#fff;">Illuminated Kidney Grille</h4>
+                <span>Front lighting signature &amp; presence</span>
+              </div>
+              <div class="bmw-car-panel" style="background:linear-gradient(135deg,#123a6b,#091326);">
+                <h4 style="color:#fff;">All New 7 Series</h4>
+                <span>Luxury sedan in motion</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 3: X1 LWB -->
+        <div class="bmw-stage" id="bmw-x1" style="display:none; background:linear-gradient(135deg,#171c1f,#0a0e11);">
+          <div class="bmw-screen">
+            <p class="eyebrow" style="color:#e7222e;">2026 BMW</p>
+            <h3 style="color:#fff; font-size:clamp(1.8rem,5vw,3rem); letter-spacing:0.02em;">X1 LWB</h3>
+            <span class="pill" style="background:#fff; color:#111; font-weight:800;">LAUNCHED</span>
+            <p style="color:#cbd5e1; margin:0.9rem 0 0.4rem;">All New X1 LWB — Priced at</p>
+            <h3 style="color:#fff;">₹49.90 Lakh</h3>
+            <p style="color:#94a3b8; font-size:0.8rem;">Ex-Showroom</p>
+          </div>
+        </div>
+
+        <!-- Screen 4: M2 / M-Series -->
+        <div class="bmw-stage" id="bmw-m2" style="display:none; background:linear-gradient(135deg,#1b1111,#0a0b10,#111827);">
+          <div class="bmw-screen">
+            <p class="eyebrow" style="color:#e7222e;">M2 • The All New</p>
+            <h3 style="color:#fff; font-size:clamp(1.6rem,4vw,2.4rem);">M Series Lineup</h3>
+            <div class="grid-3" style="margin-top:1.2rem;">
+              <div class="bmw-car-panel" style="min-height:130px; background:linear-gradient(135deg,#5c0f14,#1f0508);">
+                <h4 style="color:#fff;">M2 Red</h4>
+                <span>Track Coupe</span>
+              </div>
+              <div class="bmw-car-panel" style="min-height:130px; background:linear-gradient(135deg,#3b82f6,#1e3a8a);">
+                <h4 style="color:#fff;">M2 Light Blue</h4>
+                <span>Iconic M Colour</span>
+              </div>
+              <div class="bmw-car-panel" style="min-height:130px; background:linear-gradient(135deg,#475569,#0f172a);">
+                <h4 style="color:#fff;">M2 Grey</h4>
+                <span>Street Performance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow blue">Original Canva Export</p>
+          <h2>Embedded All Modals.pdf</h2>
+        </div>
+        <div class="tag-row">
+          <a class="btn bmw small" href="assets/docs/All%20Modals.pdf" target="_blank">Open Fullscreen PDF</a>
+          <a class="btn small" href="assets/docs/All%20Modals.pdf" download>Download PDF</a>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap reveal">
+        <iframe src="assets/docs/All%20Modals.pdf#toolbar=0&navpanes=0" title="All Modals PDF"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner container">
+      <span>© <span id="year"></span> Ajay Muthusamy</span>
+      <a href="resume.html">Next: Resume →</a>
+    </div>
+  </footer>
+
+  <button id="toTop">↑</button>
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

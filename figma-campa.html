@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARM × CAMPA Co-Branding | Ajay Muthusamy</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-blob b1"></div>
+  <div class="bg-blob b2"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">AJ<span>.</span></a>
+      <button class="nav-toggle" id="navToggle">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="figma-campa.html" class="active">Figma × CAMPA</a>
+        <a href="canva-bmw.html">Canva × BMW</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container">
+      <p class="eyebrow purple">Figma Case Study • Co-Branding</p>
+      <h2>ARM Presentation for CAMPA</h2>
+      <p class="tagline">
+        Co-branding presentation design created in Figma for ARM Associates × CAMPA (Aug 2026),
+        using a purple campaign palette, product-led composition and bold typography.
+      </p>
+      <div class="tag-row" style="margin-bottom:1.6rem;">
+        <span class="pill">Figma</span>
+        <span class="pill">Co-Branding</span>
+        <span class="pill">Aug 2026</span>
+        <span class="pill">Visual Design</span>
+        <span class="pill">Presentation Layout</span>
+      </div>
+
+      <!-- Visual recreation of the CAMPA slide -->
+      <div class="campa-sim reveal">
+        <div class="campa-inner">
+          <div style="display:flex; gap:1rem; align-items:center; font-weight:800; letter-spacing:0.08em;">
+            <span>ARM Associates</span>
+            <span style="opacity:0.5;">|</span>
+            <span>CAMPA</span>
+          </div>
+          <div style="max-width:430px; margin-top:2rem; position:relative; z-index:2;">
+            <h3 style="font-size:clamp(1.6rem,4vw,2.6rem); color:#fff;">ARM Presentation for CAMPA</h3>
+            <p style="color:rgba(255,255,255,0.82); margin:0.7rem 0 1rem;">
+              Purple Energy campaign concept • August 2026
+            </p>
+            <span class="pill" style="border-color:rgba(255,255,255,0.4); color:#fff; background:rgba(0,0,0,0.18);">Aug 2026</span>
+          </div>
+          <div class="campa-bottle">CAMPA<br>PURPLE ENERGY</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow purple">Design Breakdown</p>
+          <h2>Figma Workflow &amp; Visual System</h2>
+        </div>
+        <p>How the co-branded presentation was structured for clarity and impact.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="service-icon">🎯</div>
+          <h3>Objective</h3>
+          <p>Align ARM Associates' presentation identity with CAMPA's vibrant purple product campaign.</p>
+        </article>
+        <article class="card reveal">
+          <div class="service-icon">🧩</div>
+          <h3>Layout &amp; Hierarchy</h3>
+          <p>Left-aligned title and date badge, right-anchored hero bottle visual, clear co-brand lockup at top.</p>
+        </article>
+        <article class="card reveal">
+          <div class="service-icon">🎨</div>
+          <h3>Visual Language</h3>
+          <p>Diagonal purple-to-magenta gradient with water-droplet texture and high-contrast white typography.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow purple">Original Figma Export</p>
+          <h2>Embedded Co-Branding.pdf</h2>
+        </div>
+        <div class="tag-row">
+          <a class="btn purple small" href="assets/docs/Co-Branding.pdf" target="_blank">Open Fullscreen PDF</a>
+          <a class="btn small" href="assets/docs/Co-Branding.pdf" download>Download PDF</a>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap reveal">
+        <iframe src="assets/docs/Co-Branding.pdf#toolbar=0&navpanes=0" title="Co-Branding PDF"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner container">
+      <span>© <span id="year"></span> Ajay Muthusamy</span>
+      <a href="canva-bmw.html">Next: BMW All Modals →</a>
+    </div>
+  </footer>
+
+  <button id="toTop">↑</button>
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

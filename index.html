@@ -1,1382 +1,180 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ajay Muthusamy | UI/UX Designer</title>
-  <meta name="description" content="Portfolio of Ajay Muthusamy — UI/UX Designer specializing in wireframing, prototyping, visual design and user-centered design." />
-  <style>
-    :root {
-      --bg: #07110f;
-      --bg-2: #0a1714;
-      --surface: rgba(15, 29, 26, 0.86);
-      --surface-2: rgba(18, 36, 32, 0.92);
-      --card: rgba(255, 255, 255, 0.045);
-      --text: #eef7f3;
-      --muted: #9fb7ae;
-      --line: rgba(255, 255, 255, 0.11);
-      --accent: #57d6b4;
-      --accent-2: #6c8cff;
-      --accent-3: #ff8a5c;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      --radius: 22px;
-      --max: 1120px;
-    }
-
-    html[data-theme="light"] {
-      --bg: #f4f8f6;
-      --bg-2: #eaf3ef;
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-2: rgba(255, 255, 255, 0.96);
-      --card: rgba(7, 17, 15, 0.04);
-      --text: #0b1a16;
-      --muted: #526760;
-      --line: rgba(7, 17, 15, 0.12);
-      --shadow: 0 24px 60px rgba(11, 26, 22, 0.12);
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", Roboto, Arial, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(87, 214, 180, 0.15), transparent 28%),
-        radial-gradient(circle at 88% 18%, rgba(108, 140, 255, 0.14), transparent 30%),
-        linear-gradient(180deg, var(--bg), var(--bg-2));
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.65;
-      transition: background 0.35s ease, color 0.35s ease;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 75%);
-      z-index: -2;
-    }
-
-    .bg-blob {
-      position: fixed;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.22;
-      z-index: -1;
-      animation: float 14s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-    .b1 { background: #57d6b4; top: -120px; left: -120px; }
-    .b2 { background: #6c8cff; bottom: -150px; right: -130px; animation-delay: -5s; }
-
-    @keyframes float {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(28px, 34px, 0) scale(1.12); }
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    button, input, textarea {
-      font: inherit;
-    }
-
-    button { cursor: pointer; }
-
-    .container {
-      width: min(var(--max), calc(100% - 2rem));
-      margin-inline: auto;
-    }
-
-    section {
-      padding: 5rem 0;
-      scroll-margin-top: 90px;
-    }
-
-    .eyebrow {
-      margin: 0 0 0.75rem;
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    h1, h2, h3, h4 { line-height: 1.12; margin: 0; }
-
-    h2 {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      letter-spacing: -0.04em;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 1.5rem;
-      align-items: end;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .section-head p {
-      max-width: 580px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(18px);
-      background: color-mix(in srgb, var(--bg) 72%, transparent);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 72px;
-      gap: 1rem;
-    }
-
-    .logo {
-      font-weight: 900;
-      letter-spacing: -0.06em;
-      font-size: 1.25rem;
-    }
-
-    .logo span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      font-size: 0.92rem;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      transition: color 0.2s ease;
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -5px;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.25s ease;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a:hover::after { width: 100%; }
-
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      display: inline-grid;
-      place-items: center;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--text);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .icon-btn:hover { transform: translateY(-2px) rotate(4deg); background: rgba(87,214,180,0.15); }
-
-    .nav-toggle {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--text);
-      font-size: 1.25rem;
-    }
-
-    .hero {
-      min-height: calc(100vh - 72px);
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 3rem;
-      align-items: center;
-      padding: 4.5rem 0 5rem;
-    }
-
-    .hero-copy { animation: fadeUp 0.8s ease both; }
-
-    .hero h1 {
-      font-size: clamp(3rem, 8vw, 6.3rem);
-      letter-spacing: -0.07em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 span {
-      display: block;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: gradientShift 6s ease infinite;
-      background-size: 220% 220%;
-    }
-
-    @keyframes gradientShift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    .tagline {
-      color: var(--muted);
-      font-size: clamp(1rem, 2vw, 1.22rem);
-      max-width: 620px;
-      margin: 0 0 1.75rem;
-    }
-
-    .hero-actions, .social-row, .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 0.8rem 1.2rem;
-      font-weight: 800;
-      font-size: 0.9rem;
-      background: var(--card);
-      color: var(--text);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-      text-align: center;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 26px rgba(0,0,0,0.22);
-      background: rgba(87, 214, 180, 0.14);
-    }
-
-    .btn.primary {
-      background: linear-gradient(135deg, var(--accent), #2eae97);
-      color: #04100d;
-      border-color: transparent;
-    }
-
-    .btn.primary:hover { filter: brightness(1.07); }
-
-    .btn.ghost { background: transparent; }
-
-    .btn.small { padding: 0.62rem 1rem; font-size: 0.82rem; }
-
-    .hero-card {
-      position: relative;
-      padding: 1rem;
-      border: 1px solid var(--line);
-      border-radius: 32px;
-      background: linear-gradient(145deg, var(--surface), var(--surface-2));
-      box-shadow: var(--shadow);
-      animation: fadeUp 0.95s 0.15s ease both;
-    }
-
-    .avatar {
-      width: 100%;
-      aspect-ratio: 1 / 1.12;
-      border-radius: 24px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-      background: linear-gradient(145deg, #0d3d34, #1b2c63);
-      font-size: clamp(4rem, 11vw, 8rem);
-      font-weight: 900;
-      letter-spacing: -0.08em;
-      color: rgba(255,255,255,0.94);
-    }
-
-    .avatar::before {
-      content: "";
-      position: absolute;
-      inset: -45%;
-      background: conic-gradient(from 0deg, transparent, var(--accent), transparent, var(--accent-2), transparent);
-      opacity: 0.28;
-      animation: spin 9s linear infinite;
-      z-index: 0;
-    }
-
-    .avatar span { position: relative; z-index: 1; }
-
-    .avatar-img {
-      width: 100%;
-      aspect-ratio: 1 / 1.12;
-      object-fit: cover;
-      border-radius: 24px;
-      display: block;
-    }
-
-    .hero-card .mini-note {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.9rem 0.4rem 0.2rem;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .social-row { margin-top: 1.4rem; }
-
-    .social-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.62rem 0.9rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.84rem;
-      transition: 0.2s ease;
-    }
-
-    .social-pill:hover { color: var(--text); transform: translateY(-2px); }
-
-    .copy-btn {
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 0.55rem 0.8rem;
-      font-size: 0.78rem;
-      transition: 0.2s ease;
-    }
-    .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
-
-    .grid-2, .grid-3, .grid-4 {
-      display: grid;
-      gap: 1rem;
-    }
-    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-    .card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      padding: 1.35rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(87, 214, 180, 0.42);
-      background: var(--surface-2);
-    }
-
-    .card h3 { margin-bottom: 0.55rem; font-size: 1.12rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-
-    .service-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      font-size: 1.35rem;
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, rgba(87,214,180,0.22), rgba(108,140,255,0.18));
-      border: 1px solid var(--line);
-    }
-
-    .skill-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1rem;
-    }
-
-    .pill, .tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.44rem 0.72rem;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .tag-row { margin-top: 1rem; }
-
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 0.85rem;
-      margin-top: 1.2rem;
-    }
-
-    .tool {
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 0.9rem 0.55rem;
-      text-align: center;
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      transition: 0.2s ease;
-    }
-
-    .tool:hover {
-      color: var(--text);
-      transform: translateY(-4px);
-      border-color: var(--accent);
-    }
-
-    .tool strong {
-      display: block;
-      font-size: 1.05rem;
-      color: var(--text);
-      margin-bottom: 0.2rem;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.25rem;
-    }
-
-    .filter-btn {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--card);
-      color: var(--muted);
-      padding: 0.6rem 0.95rem;
-      font-size: 0.84rem;
-      font-weight: 700;
-      transition: 0.2s ease;
-    }
-
-    .filter-btn.active, .filter-btn:hover {
-      color: #04100d;
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .project-card {
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      overflow: hidden;
-      background: var(--surface);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(108, 140, 255, 0.55);
-    }
-
-    .project-visual {
-      min-height: 175px;
-      display: flex;
-      align-items: flex-end;
-      padding: 1rem;
-      position: relative;
-      overflow: hidden;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      font-size: 1.15rem;
-      color: #fff;
-    }
-
-    .project-visual::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.58), transparent 60%);
-    }
-
-    .project-visual span { position: relative; z-index: 1; }
-
-    .project-body { padding: 1.15rem; }
-    .project-body p { color: var(--muted); font-size: 0.92rem; margin: 0.45rem 0 1rem; }
-
-    .project-meta {
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 1.2rem;
-    }
-
-    .contact-info {
-      display: grid;
-      gap: 0.9rem;
-      align-content: start;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 0.9rem;
-      background: var(--card);
-    }
-
-    .contact-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      background: rgba(87,214,180,0.13);
-      flex: 0 0 auto;
-    }
-
-    .contact-item small {
-      display: block;
-      color: var(--muted);
-      font-size: 0.75rem;
-    }
-
-    .contact-item strong { font-size: 0.88rem; word-break: break-word; }
-
-    .form-card {
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 1.35rem;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
-    }
-
-    .field { margin-bottom: 0.9rem; }
-
-    .field label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-      font-weight: 700;
-    }
-
-    .field input, .field textarea {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--card);
-      color: var(--text);
-      padding: 0.85rem 0.95rem;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .field textarea { min-height: 150px; resize: vertical; }
-
-    .field input:focus, .field textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(87, 214, 180, 0.12);
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: grid;
-      place-items: center;
-      padding: 1rem;
-      background: rgba(0,0,0,0.72);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-    }
-
-    .modal.show { opacity: 1; visibility: visible; }
-
-    .modal-panel {
-      width: min(680px, 100%);
-      max-height: 88vh;
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      background: var(--bg-2);
-      padding: 1.25rem;
-      position: relative;
-      transform: translateY(18px) scale(0.98);
-      transition: transform 0.25s ease;
-      box-shadow: var(--shadow);
-    }
-
-    .modal.show .modal-panel { transform: translateY(0) scale(1); }
-
-    .modal-close {
-      position: absolute;
-      top: 0.85rem;
-      right: 0.85rem;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--text);
-      font-size: 1.1rem;
-    }
-
-    .modal-visual {
-      min-height: 190px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      font-size: 3rem;
-      margin-bottom: 1rem;
-    }
-
-    .modal h3 { margin: 0.35rem 0 0.6rem; font-size: 1.5rem; }
-    .modal p { color: var(--muted); }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 1.2rem;
-      transform: translate(-50%, 120%);
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      color: var(--text);
-      padding: 0.75rem 1rem;
-      border-radius: 999px;
-      z-index: 200;
-      transition: transform 0.3s ease;
-      box-shadow: var(--shadow);
-      font-size: 0.88rem;
-    }
-
-    .toast.show { transform: translate(-50%, 0); }
-
-    #toTop {
-      position: fixed;
-      right: 1.1rem;
-      bottom: 1.1rem;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 1.1rem;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(12px);
-      transition: 0.25s ease;
-      z-index: 60;
-    }
-
-    #toTop.show {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 2rem 0;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 950px) {
-      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 3rem; }
-      .hero-card { max-width: 430px; }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .contact-layout { grid-template-columns: 1fr; }
-      .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 760px) {
-      .nav-toggle { display: inline-grid; }
-      .nav-links {
-        position: absolute;
-        top: 72px;
-        left: 1rem;
-        right: 1rem;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.25rem;
-        padding: 0.8rem;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        background: var(--surface-2);
-        box-shadow: var(--shadow);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 0.75rem 0.85rem; border-radius: 12px; }
-      .nav-links a:hover { background: var(--card); }
-      .nav-links .icon-btn { margin: 0.35rem 0.4rem; }
-      .grid-2, .grid-3, .grid-4, .project-grid, .form-row { grid-template-columns: 1fr; }
-      .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      section { padding: 3.8rem 0; }
-    }
-
-    @media print {
-      .site-header, .hero-actions, .social-row, .filter-bar, #toTop, .toast, .modal, .copy-btn {
-        display: none !important;
-      }
-      body { background: #fff; color: #111; }
-      .card, .project-card, .form-card, .hero-card { box-shadow: none; border-color: #ddd; }
-    }
-  </style>
+  <title>Ajay Muthusamy | UI/UX Designer Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div class="bg-blob b1"></div>
   <div class="bg-blob b2"></div>
 
   <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a href="#home" class="logo">AJ<span>.</span></a>
-
-      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
-
+    <nav class="nav container">
+      <a href="index.html" class="logo">AJ<span>.</span></a>
+      <button class="nav-toggle" id="navToggle">☰</button>
       <div class="nav-links" id="navLinks">
-        <a href="#about">About Me</a>
-        <a href="#skills">Skills</a>
-        <a href="#work">Case Studies</a>
-        <a href="#ai">AI x Design</a>
-        <a href="#contact">Contact</a>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        <a href="index.html" class="active">Home</a>
+        <a href="figma-campa.html">Figma × CAMPA</a>
+        <a href="canva-bmw.html">Canva × BMW</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="hero container" id="home">
+    <section class="hero container">
       <div class="hero-copy">
-        <p class="eyebrow">UI/UX Designer</p>
+        <p class="eyebrow">UI/UX Designer • Erode, Tamil Nadu</p>
         <h1>Ajay <span>Muthusamy</span></h1>
         <p class="tagline">
-          I am a creative and passionate aspiring UI/UX Designer with an interest in designing
-          modern, attractive and user-friendly interfaces. I turn ideas into meaningful digital
-          experiences through creativity and design thinking.
+          I am a creative and passionate aspiring UI/UX Designer focused on designing modern,
+          attractive and user-friendly interfaces. I combine creative design with AI technology
+          to turn ideas into meaningful digital experiences.
         </p>
-
         <div class="hero-actions">
-          <a class="btn primary" href="#work">View My Work</a>
-          <a class="btn ghost" href="#contact">Contact Me</a>
-          <button class="btn ghost" id="printBtn">Save / Print CV</button>
+          <a class="btn purple" href="figma-campa.html">Figma Co-Branding Case</a>
+          <a class="btn bmw" href="canva-bmw.html">Canva BMW All Modals</a>
+          <a class="btn ghost" href="resume.html">View Resume</a>
         </div>
-
-        <div class="social-row" aria-label="Contact links">
-          <a class="social-pill" href="mailto:ajaymuthusamy2006@gmail.com">✉ ajaymuthusamy2006@gmail.com</a>
-          <button class="copy-btn" data-copy="ajaymuthusamy2006@gmail.com">Copy email</button>
-
-          <a class="social-pill" href="tel:+918903470991">☎ +91 8903470991</a>
-          <button class="copy-btn" data-copy="+918903470991">Copy phone</button>
-
-          <a class="social-pill" href="https://www.linkedin.com/in/ajay-muthusamy-02207a409" target="_blank" rel="noopener">in LinkedIn</a>
+        <div class="social-row" style="margin-top:1.3rem;">
+          <a class="btn small" href="mailto:ajaymuthusamy2006@gmail.com">✉ ajaymuthusamy2006@gmail.com</a>
+          <a class="btn small" href="tel:+918903470991">☎ +91 8903470991</a>
+          <a class="btn small" href="https://www.linkedin.com/in/ajay-muthusamy-02207a409" target="_blank" rel="noopener">in LinkedIn</a>
         </div>
       </div>
 
       <div class="hero-card reveal">
         <img class="avatar-img" src="assets/profile.jpg" alt="Ajay Muthusamy" />
         <div class="mini-note">
-          <span>UI/UX • Web Design • Poster Design</span>
-          <span>Available for internships</span>
+          <span>UI/UX • Web • Poster • AI x Design</span>
+          <span>Open to Internships</span>
         </div>
       </div>
     </section>
 
-    <section id="about" class="container">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">About Me</p>
-          <h2>Designing clarity from complex ideas.</h2>
-        </div>
-        <p>
-          I have skills in wireframing, prototyping, visual design, layout design and
-          user-centered design. I am familiar with Figma, Canva and Adobe Photoshop.
-        </p>
-      </div>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <div class="service-icon">🎓</div>
-          <h3>Bachelor of Computer Science</h3>
-          <p>Gobi Arts &amp; Science College, Gobi. May 2027.</p>
-          <p>Bharathiyar University, Coimbatore — 65%.</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="service-icon">🏫</div>
-          <h3>Higher Secondary Certificate</h3>
-          <p>Saratha Matric Higher Secondary School, Gobi.</p>
-          <p>May 2024 — 70%.</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="service-icon">💼</div>
-          <h3>Internship</h3>
-          <p>FarBx Innovations.</p>
-          <p>Practical exposure to design workflows and digital product thinking.</p>
-        </article>
-      </div>
-
-      <div class="card reveal" style="margin-top:1rem;">
-        <h3>Certificate &amp; Courses</h3>
-        <p>
-          IoT Data Acquisition with Python at TwirlTact Technology Solutions
-          (Mentored by Easy Design Systems).
-        </p>
-      </div>
-    </section>
-
-    <section id="skills" class="container">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Skills</p>
-          <h2>What I bring to a product team.</h2>
-        </div>
-        <p>
-          A practical mix of design thinking, visual craft and interface structure.
-        </p>
-      </div>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <div class="service-icon">🧩</div>
-          <h3>UX &amp; Research</h3>
-          <p>User-centered design, wireframing, prototyping and design thinking.</p>
-          <div class="skill-pills">
-            <span class="pill">User-Centered Design</span>
-            <span class="pill">Wireframing</span>
-            <span class="pill">Prototyping</span>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="service-icon">🎨</div>
-          <h3>Visual Design</h3>
-          <p>Layout design, visual hierarchy, typography and poster composition.</p>
-          <div class="skill-pills">
-            <span class="pill">Visual Design</span>
-            <span class="pill">Layout Design</span>
-            <span class="pill">Poster Design</span>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="service-icon">⚡</div>
-          <h3>Tools I Work With</h3>
-          <p>Daily tools for interface design, editing and content creation.</p>
-          <div class="tools-grid">
-            <div class="tool"><strong>Id</strong>InDesign</div>
-            <div class="tool"><strong>Ps</strong>Photoshop</div>
-            <div class="tool"><strong>F</strong>Figma</div>
-            <div class="tool"><strong>C</strong>Canva</div>
-            <div class="tool"><strong>Lr</strong>Lightroom</div>
-            <div class="tool"><strong>✂</strong>CapCut</div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="services" class="container">
+    <section class="container">
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">What I Do With</p>
           <h2>Ideas made functional.</h2>
         </div>
         <p>
-          From interface structure to visual communication, I enjoy making ideas clear,
-          usable and attractive.
+          Wireframing, prototyping, visual design, layout design and user-centered design
+          across Figma, Canva and Adobe tools.
         </p>
       </div>
-
       <div class="grid-4">
         <article class="card reveal">
           <div class="service-icon">⚙️</div>
           <h3>UI &amp; UX Designing</h3>
           <p>Wireframes, prototypes and user-friendly interface flows.</p>
-          <div class="tag-row"><a class="btn small" href="#work">Explore</a></div>
         </article>
-
         <article class="card reveal">
           <div class="service-icon">🕸️</div>
           <h3>Web Designing</h3>
-          <p>Clean layouts and responsive visual structure for web experiences.</p>
-          <div class="tag-row"><a class="btn small" href="#work">Explore</a></div>
+          <p>Clean, modern layouts and responsive visual structure.</p>
         </article>
-
         <article class="card reveal">
           <div class="service-icon">🖼️</div>
           <h3>Poster Designing</h3>
-          <p>Bold visual compositions for brands, campaigns and presentations.</p>
-          <div class="tag-row"><a class="btn small" href="#work">Explore</a></div>
+          <p>Bold visual compositions for brands and campaigns.</p>
         </article>
-
         <article class="card reveal">
           <div class="service-icon">🤖</div>
           <h3>AI x Design</h3>
-          <p>Exploring AI-assisted concepts, moodboards and rapid UI ideas.</p>
-          <div class="tag-row"><a class="btn small" href="#ai">Explore</a></div>
+          <p>Prompt engineering and AI-assisted interface exploration.</p>
         </article>
       </div>
     </section>
 
-    <section id="work" class="container">
+    <section class="container">
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">My Designs</p>
-          <h2>Case Studies &amp; Selected Work</h2>
+          <h2>Featured Case Studies &amp; Projects</h2>
         </div>
-        <p>
-          Filter the work below and open any project to view a quick case-study summary.
-        </p>
-      </div>
-
-      <div class="filter-bar reveal" aria-label="Project filters">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="branding">Branding</button>
-        <button class="filter-btn" data-filter="poster">Poster</button>
-        <button class="filter-btn" data-filter="uiux">UI/UX</button>
+        <p>Each project opens its full design breakdown and embedded PDF file.</p>
       </div>
 
       <div class="project-grid">
-        <article class="project-card reveal" data-category="branding">
-          <div class="project-visual" style="background: linear-gradient(135deg, #4f0d79, #8c2ed6, #d14b8f);">
+        <article class="project-card reveal">
+          <div class="project-visual" style="background:linear-gradient(135deg,#3b0a63,#8f24d9,#e0448c);">
             <span>ARM × CAMPA</span>
           </div>
           <div class="project-body">
-            <p class="project-meta">Co-Branding • Aug 2026</p>
+            <p class="project-meta">Figma • Co-Branding • Aug 2026</p>
             <h3>ARM Presentation for CAMPA</h3>
-            <p>Co-branded presentation design with a bold purple campaign visual and product focus.</p>
-            <button class="btn small primary" data-project="campa">View Case Study</button>
+            <p>Co-branded campaign presentation with purple energy visual direction and product focus.</p>
+            <a class="btn small purple" href="figma-campa.html">Open Figma Case Study</a>
           </div>
         </article>
 
-        <article class="project-card reveal" data-category="poster">
-          <div class="project-visual" style="background: linear-gradient(135deg, #050505, #1b2a54, #0d6d8c);">
-            <span>BMW</span>
+        <article class="project-card reveal">
+          <div class="project-visual" style="background:linear-gradient(135deg,#050507,#1c69d4,#3ec6ff);">
+            <span>BMW All Modals</span>
           </div>
           <div class="project-body">
-            <p class="project-meta">Poster Designing • Automotive</p>
+            <p class="project-meta">Canva • UI/UX Concept • 4 Screens</p>
             <h3>BMW — The Ultimate Driving Machine</h3>
-            <p>Dark automotive poster layout with a strong central brand moment and clean CTA.</p>
-            <button class="btn small primary" data-project="bmw">View Case Study</button>
+            <p>All Modals / All Models automotive UI featuring 7 Series, X1 LWB and M2 lineup.</p>
+            <a class="btn small bmw" href="canva-bmw.html">Open Canva Case Study</a>
           </div>
         </article>
 
-        <article class="project-card reveal" data-category="uiux">
-          <div class="project-visual" style="background: linear-gradient(135deg, #101010, #1e1e1e, #3a3a3a);">
-            <span>Contact UI</span>
+        <article class="project-card reveal">
+          <div class="project-visual" style="background:linear-gradient(135deg,#0b3d33,#2eae97,#6c8cff);">
+            <span>AI Portal</span>
           </div>
           <div class="project-body">
-            <p class="project-meta">UI/UX • Form Design</p>
-            <h3>Dark-Mode Contact Form</h3>
-            <p>A simple contact form UI focused on clarity, spacing and low-friction input.</p>
-            <button class="btn small primary" data-project="contactui">View Case Study</button>
+            <p class="project-meta">Resume Project • ML / NLP</p>
+            <h3>AI Resume Screening Portal</h3>
+            <p>Automates candidate evaluation by parsing resumes and ranking applicants against job descriptions.</p>
+            <a class="btn small" href="resume.html#projects">View in Resume</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="ai" class="container">
+    <section class="container">
       <div class="section-head reveal">
         <div>
-          <p class="eyebrow">AI x Design</p>
-          <h2>Exploring AI-assisted design workflows.</h2>
+          <p class="eyebrow">Education &amp; Experience</p>
+          <h2>Background &amp; Certification</h2>
         </div>
-        <p>
-          A growing collection of experiments where AI supports ideation, moodboarding and
-          rapid interface exploration — while design thinking stays in control.
-        </p>
       </div>
-
       <div class="grid-3">
         <article class="card reveal">
-          <div class="service-icon">✨</div>
-          <h3>Prompt-to-UI Concepts</h3>
-          <p>Using prompts to generate layout directions, then refining them with UX principles.</p>
+          <div class="service-icon">🎓</div>
+          <h3>B.Sc Computer Science</h3>
+          <p>Gobi Arts &amp; Science College, Gobi • May 2027</p>
+          <p>Bharathiyar University, Coimbatore — 65%</p>
         </article>
-
         <article class="card reveal">
-          <div class="service-icon">🧠</div>
-          <h3>AI Moodboards</h3>
-          <p>Fast visual research for color, typography, composition and campaign direction.</p>
+          <div class="service-icon">💼</div>
+          <h3>Internship</h3>
+          <p>FarBx Innovations</p>
         </article>
-
         <article class="card reveal">
-          <div class="service-icon">🚀</div>
-          <h3>Rapid Prototyping</h3>
-          <p>Turning rough ideas into testable interface concepts faster with AI assistance.</p>
-          <div class="tag-row"><a class="btn small primary" href="#contact">Discuss an idea</a></div>
+          <div class="service-icon">📜</div>
+          <h3>Certification</h3>
+          <p>IoT Data Acquisition with Python — TwirlTact Technology Solutions (Mentored by Easy Design Systems).</p>
         </article>
-      </div>
-    </section>
-
-    <section id="contact" class="container">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2>Let’s build something useful.</h2>
-        </div>
-        <p>
-          Fill out the form and your email app will open with the message ready to send.
-        </p>
-      </div>
-
-      <div class="contact-layout">
-        <div class="contact-info reveal">
-          <div class="contact-item">
-            <div class="contact-icon">✉</div>
-            <div>
-              <small>Email</small>
-              <strong>ajaymuthusamy2006@gmail.com</strong>
-            </div>
-            <button class="copy-btn" data-copy="ajaymuthusamy2006@gmail.com">Copy</button>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon">☎</div>
-            <div>
-              <small>Phone</small>
-              <strong>+91 8903470991</strong>
-            </div>
-            <button class="copy-btn" data-copy="+918903470991">Copy</button>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon">in</div>
-            <div>
-              <small>LinkedIn</small>
-              <strong>ajay-muthusamy-02207a409</strong>
-            </div>
-            <a class="copy-btn" href="https://www.linkedin.com/in/ajay-muthusamy-02207a409" target="_blank" rel="noopener">Open</a>
-          </div>
-        </div>
-
-        <form class="form-card reveal" id="contactForm" novalidate>
-          <div class="form-row">
-            <div class="field">
-              <label for="firstName">First Name</label>
-              <input id="firstName" name="firstName" type="text" placeholder="Your first name" required />
-            </div>
-            <div class="field">
-              <label for="lastName">Last Name</label>
-              <input id="lastName" name="lastName" type="text" placeholder="Your last name" required />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="email">Email Address</label>
-            <input id="email" name="email" type="email" placeholder="you@example.com" required />
-          </div>
-
-          <div class="field">
-            <label for="message">Your Message</label>
-            <textarea id="message" name="message" placeholder="Tell me about your project or idea..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn primary">Submit Message</button>
-        </form>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="footer-inner container">
-      <span>© <span id="year"></span> Ajay Muthusamy. UI/UX Designer.</span>
-      <span>Built with HTML, CSS and JavaScript.</span>
+      <span>© <span id="year"></span> Ajay Muthusamy — UI/UX Designer</span>
+      <span>Figma • Canva • Photoshop • InDesign</span>
     </div>
   </footer>
 
-  <button id="toTop" aria-label="Back to top">↑</button>
-
-  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal-panel">
-      <button class="modal-close" data-close aria-label="Close modal">✕</button>
-      <div id="modalBody"></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    // Theme toggle
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('ajay-theme');
-    if (savedTheme) root.setAttribute('data-theme', savedTheme);
-
-    function syncThemeIcon() {
-      themeToggle.textContent = root.getAttribute('data-theme') === 'light' ? '☀️' : '🌙';
-    }
-    syncThemeIcon();
-
-    themeToggle.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      localStorage.setItem('ajay-theme', next);
-      syncThemeIcon();
-    });
-
-    // Mobile nav
-    const navToggle = document.getElementById('navToggle');
-    const navLinks = document.getElementById('navLinks');
-
-    navToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', String(open));
-    });
-
-    document.querySelectorAll('#navLinks a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // Scroll reveal
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    // Toast
-    let toastTimer;
-    function toast(message) {
-      const el = document.getElementById('toast');
-      el.textContent = message;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-    }
-
-    // Copy buttons
-    document.querySelectorAll('[data-copy]').forEach(button => {
-      button.addEventListener('click', async () => {
-        const text = button.getAttribute('data-copy');
-        try {
-          await navigator.clipboard.writeText(text);
-          toast('Copied: ' + text);
-        } catch (error) {
-          toast('Copy failed — please copy manually.');
-        }
-      });
-    });
-
-    // Project filters
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    filterButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        filterButtons.forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-
-        const filter = button.dataset.filter;
-        document.querySelectorAll('.project-card').forEach(card => {
-          const show = filter === 'all' || card.dataset.category === filter;
-          card.style.display = show ? '' : 'none';
-        });
-      });
-    });
-
-    // Project modal data
-    const projects = {
-      campa: {
-        title: 'ARM Presentation for CAMPA',
-        category: 'Co-Branding',
-        year: 'Aug 2026',
-        emoji: '🥤',
-        gradient: 'linear-gradient(135deg, #4f0d79, #8c2ed6, #d14b8f)',
-        description: 'A co-branded presentation design created for ARM Associates and CAMPA. The visual direction uses a bold purple campaign palette, product-focused imagery and strong typographic hierarchy to make the presentation feel energetic and brand-led.',
-        tags: ['Co-Branding', 'Presentation Design', 'Visual Design', 'Campaign']
-      },
-      bmw: {
-        title: 'BMW — The Ultimate Driving Machine',
-        category: 'Poster Designing',
-        year: 'Automotive Concept',
-        emoji: '🚘',
-        gradient: 'linear-gradient(135deg, #050505, #1b2a54, #0d6d8c)',
-        description: 'A dark automotive poster concept built around the BMW brand. The layout uses a centred brand moment, horizontal light streaks, minimal copy and a clear call-to-action to create a premium, performance-focused visual.',
-        tags: ['Poster Design', 'Automotive', 'Layout', 'Brand Visual']
-      },
-      contactui: {
-        title: 'Dark-Mode Contact Form UI',
-        category: 'UI/UX',
-        year: 'Form Design',
-        emoji: '📝',
-        gradient: 'linear-gradient(135deg, #101010, #1e1e1e, #3a3a3a)',
-        description: 'A contact form UI study focused on low-friction input. It uses a dark surface, clear labels, generous spacing and a simple field hierarchy so users can understand what to do quickly.',
-        tags: ['UI Design', 'Form Design', 'Dark Mode', 'Usability']
-      }
-    };
-
-    const modal = document.getElementById('projectModal');
-    const modalBody = document.getElementById('modalBody');
-
-    function openProject(key) {
-      const project = projects[key];
-      if (!project) return;
-
-      modalBody.innerHTML = `
-        <div class="modal-visual" style="background:${project.gradient}">${project.emoji}</div>
-        <p class="eyebrow">${project.category} • ${project.year}</p>
-        <h3>${project.title}</h3>
-        <p>${project.description}</p>
-        <div class="tag-row">
-          ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
-        </div>
-      `;
-
-      modal.classList.add('show');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      modal.classList.remove('show');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    document.querySelectorAll('[data-project]').forEach(button => {
-      button.addEventListener('click', () => openProject(button.dataset.project));
-    });
-
-    modal.addEventListener('click', (event) => {
-      if (event.target === modal || event.target.closest('[data-close]')) {
-        closeModal();
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeModal();
-    });
-
-    // Contact form -> mailto
-    const contactForm = document.getElementById('contactForm');
-    contactForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const firstName = contactForm.elements.firstName.value.trim();
-      const lastName = contactForm.elements.lastName.value.trim();
-      const email = contactForm.elements.email.value.trim();
-      const message = contactForm.elements.message.value.trim();
-
-      if (!firstName || !lastName || !email || !message) {
-        toast('Please fill in all fields.');
-        return;
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        toast('Please enter a valid email address.');
-        return;
-      }
-
-      const subject = encodeURIComponent(`Portfolio enquiry from ${firstName} ${lastName}`);
-      const body = encodeURIComponent(
-        `Name: ${firstName} ${lastName}\nEmail: ${email}\n\nMessage:\n${message}`
-      );
-
-      window.location.href = `mailto:ajaymuthusamy2006@gmail.com?subject=${subject}&body=${body}`;
-      toast('Opening your email app...');
-      contactForm.reset();
-    });
-
-    // Back to top
-    const toTop = document.getElementById('toTop');
-    window.addEventListener('scroll', () => {
-      toTop.classList.toggle('show', window.scrollY > 450);
-    });
-
-    toTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Print / Save CV
-    document.getElementById('printBtn').addEventListener('click', () => {
-      window.print();
-    });
-
-    // Footer year
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <button id="toTop">↑</button>
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js"></script>
 </body>
 </html>
