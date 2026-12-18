@@ -11,21 +11,24 @@
   <div class="bg-blob b2"></div>
 
   <header class="site-header">
-    <nav class="nav container">
+    <nav class="nav container" aria-label="Main navigation">
       <a href="index.html" class="logo">AJ<span>.</span></a>
-      <button class="nav-toggle" id="navToggle">☰</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
+
       <div class="nav-links" id="navLinks">
-        <a href="index.html" class="active">Home</a>
-        <a href="figma-campa.html">Figma × CAMPA</a>
-        <a href="canva-bmw.html">Canva × BMW</a>
-        <a href="resume.html">Resume</a>
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#skills">Skills</a>
+        <a href="#case-studies">Case-studies</a>
+        <a href="#ai">AI x Designs</a>
         <a href="contact.html">Contact</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="hero container">
+    <!-- HOME -->
+    <section class="hero container" id="home">
       <div class="hero-copy">
         <p class="eyebrow">UI/UX Designer • Erode, Tamil Nadu</p>
         <h1>Ajay <span>Muthusamy</span></h1>
@@ -55,48 +58,121 @@
       </div>
     </section>
 
-    <section class="container">
+    <!-- ABOUT ME -->
+    <section class="container" id="about">
       <div class="section-head reveal">
         <div>
-          <p class="eyebrow">What I Do With</p>
-          <h2>Ideas made functional.</h2>
+          <p class="eyebrow">About Me</p>
+          <h2>Creative design + AI technology.</h2>
+        </div>
+        <p>
+          I'm a UI/UX Designer passionate about combining creative design with AI technology
+          to create simple and engaging digital experiences. I explore AI-powered tools and
+          new design approaches to solve user problems and build intuitive interfaces.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="service-icon">🎓</div>
+          <h3>Bachelor of Computer Science</h3>
+          <p>Gobi Arts &amp; Science College, Gobi • May 2027</p>
+          <p>Bharathiyar University, Coimbatore — 65%</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="service-icon">🏫</div>
+          <h3>HSC &amp; SSLC</h3>
+          <p>Saratha Matric Higher Secondary School, Gobi</p>
+          <p>HSC May 2024 — 70% • SSLC May 2022 — 81%</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="service-icon">💼</div>
+          <h3>Internship &amp; Certification</h3>
+          <p>Internship: FarBx Innovations</p>
+          <p>IoT Data Acquisition with Python at TwirlTact Technology Solutions (Mentored by Easy Design Systems).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="container" id="skills">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Skills</p>
+          <h2>What I do with ideas.</h2>
         </div>
         <p>
           Wireframing, prototyping, visual design, layout design and user-centered design
-          across Figma, Canva and Adobe tools.
+          across design tools and AI workflows.
         </p>
       </div>
+
       <div class="grid-4">
         <article class="card reveal">
           <div class="service-icon">⚙️</div>
           <h3>UI &amp; UX Designing</h3>
           <p>Wireframes, prototypes and user-friendly interface flows.</p>
+          <div class="tag-row">
+            <span class="pill">UI Design</span>
+            <span class="pill">UX Principles</span>
+          </div>
         </article>
+
         <article class="card reveal">
           <div class="service-icon">🕸️</div>
           <h3>Web Designing</h3>
           <p>Clean, modern layouts and responsive visual structure.</p>
+          <div class="tag-row">
+            <span class="pill">Layout Design</span>
+            <span class="pill">Visual Design</span>
+          </div>
         </article>
+
         <article class="card reveal">
           <div class="service-icon">🖼️</div>
           <h3>Poster Designing</h3>
           <p>Bold visual compositions for brands and campaigns.</p>
+          <div class="tag-row">
+            <span class="pill">Poster Design</span>
+            <span class="pill">Co-Branding</span>
+          </div>
         </article>
+
         <article class="card reveal">
           <div class="service-icon">🤖</div>
           <h3>AI x Design</h3>
           <p>Prompt engineering and AI-assisted interface exploration.</p>
+          <div class="tag-row">
+            <span class="pill">Prompt Engineering</span>
+            <span class="pill">Design Thinking</span>
+          </div>
         </article>
+      </div>
+
+      <div class="card reveal" style="margin-top:1rem;">
+        <h3>Tools I Work With</h3>
+        <div class="tag-row">
+          <span class="pill">Figma</span>
+          <span class="pill">Canva</span>
+          <span class="pill">Adobe Photoshop</span>
+          <span class="pill">Adobe InDesign</span>
+          <span class="pill">Adobe Express</span>
+          <span class="pill">Lightroom</span>
+          <span class="pill">CapCut</span>
+        </div>
       </div>
     </section>
 
-    <section class="container">
+    <!-- CASE STUDIES -->
+    <section class="container" id="case-studies">
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">My Designs</p>
-          <h2>Featured Case Studies &amp; Projects</h2>
+          <h2>Case-studies &amp; Selected Work</h2>
         </div>
-        <p>Each project opens its full design breakdown and embedded PDF file.</p>
+        <p>Open each project to view the full design breakdown and embedded PDF file.</p>
       </div>
 
       <div class="project-grid">
@@ -107,7 +183,7 @@
           <div class="project-body">
             <p class="project-meta">Figma • Co-Branding • Aug 2026</p>
             <h3>ARM Presentation for CAMPA</h3>
-            <p>Co-branded campaign presentation with purple energy visual direction and product focus.</p>
+            <p>Co-branded campaign presentation with a purple energy visual direction and product focus.</p>
             <a class="btn small purple" href="figma-campa.html">Open Figma Case Study</a>
           </div>
         </article>
@@ -119,7 +195,7 @@
           <div class="project-body">
             <p class="project-meta">Canva • UI/UX Concept • 4 Screens</p>
             <h3>BMW — The Ultimate Driving Machine</h3>
-            <p>All Modals / All Models automotive UI featuring 7 Series, X1 LWB and M2 lineup.</p>
+            <p>All Modals / All Models automotive UI featuring the 7 Series, X1 LWB and M2 lineup.</p>
             <a class="btn small bmw" href="canva-bmw.html">Open Canva Case Study</a>
           </div>
         </article>
@@ -138,29 +214,39 @@
       </div>
     </section>
 
-    <section class="container">
+    <!-- AI x DESIGNS -->
+    <section class="container" id="ai">
       <div class="section-head reveal">
         <div>
-          <p class="eyebrow">Education &amp; Experience</p>
-          <h2>Background &amp; Certification</h2>
+          <p class="eyebrow">AI x Designs</p>
+          <h2>Exploring AI-powered design workflows.</h2>
         </div>
+        <p>
+          Combining design thinking with AI tools for faster ideation, prototyping and
+          intuitive digital products.
+        </p>
       </div>
+
       <div class="grid-3">
         <article class="card reveal">
-          <div class="service-icon">🎓</div>
-          <h3>B.Sc Computer Science</h3>
-          <p>Gobi Arts &amp; Science College, Gobi • May 2027</p>
-          <p>Bharathiyar University, Coimbatore — 65%</p>
+          <div class="service-icon">✨</div>
+          <h3>Prompt Engineering</h3>
+          <p>Using structured prompts to explore layout directions, UI concepts and visual styles.</p>
         </article>
+
         <article class="card reveal">
-          <div class="service-icon">💼</div>
-          <h3>Internship</h3>
-          <p>FarBx Innovations</p>
+          <div class="service-icon">🧠</div>
+          <h3>AI Moodboards &amp; Concepts</h3>
+          <p>Fast visual research for color, typography, composition and campaign direction.</p>
         </article>
+
         <article class="card reveal">
-          <div class="service-icon">📜</div>
-          <h3>Certification</h3>
-          <p>IoT Data Acquisition with Python — TwirlTact Technology Solutions (Mentored by Easy Design Systems).</p>
+          <div class="service-icon">🚀</div>
+          <h3>AI Resume Screening Portal</h3>
+          <p>AI-powered project that parses resumes and ranks applicants against job descriptions using ML/NLP.</p>
+          <div class="tag-row">
+            <a class="btn small primary" href="resume.html#projects">View Project</a>
+          </div>
         </article>
       </div>
     </section>
@@ -173,7 +259,7 @@
     </div>
   </footer>
 
-  <button id="toTop">↑</button>
+  <button id="toTop" aria-label="Back to top">↑</button>
   <div class="toast" id="toast"></div>
   <script src="js/app.js"></script>
 </body>
