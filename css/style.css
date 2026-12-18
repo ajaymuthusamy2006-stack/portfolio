@@ -344,7 +344,7 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.85rem); letter-spacing: -0.04em; }
   border-color: rgba(108, 140, 255, 0.55);
 }
 .project-visual {
-  min-height: 170px;
+  min-height: 210px;
   display: flex;
   align-items: flex-end;
   padding: 1rem;
@@ -354,22 +354,51 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.85rem); letter-spacing: -0.04em; }
   font-weight: 700;
   font-size: 1.15rem;
   color: #fff;
+  background-size: cover;
+  background-position: center;
 }
+
+.project-visual .cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  transition: transform 0.55s ease;
+}
+
+.project-visual canvas.cover-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.project-card:hover .cover-img,
+.project-card:hover canvas.cover-canvas {
+  transform: scale(1.06);
+}
+
 .project-visual::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent 62%);
+  background: linear-gradient(
+    to top,
+    rgba(4, 12, 10, 0.88) 0%,
+    rgba(4, 12, 10, 0.28) 55%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+  z-index: 1;
 }
-.project-visual span { position: relative; z-index: 1; }
-.project-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; }
-.project-body p { color: var(--muted); font-size: 0.9rem; margin: 0.45rem 0 1rem; flex: 1; }
-.project-meta {
-  color: var(--accent);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+
+.project-visual span {
+  position: relative;
+  z-index: 2;
 }
 
 /* PDF viewer wrapper */
